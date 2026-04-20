@@ -1,0 +1,45 @@
+# Java/Spring build output
+config-server/target/
+config-server/build/
+config-server/.mvn/wrapper/maven-wrapper.jar
+registry-server/target/
+registry-server/build/
+gateway/target/
+gateway/build/
+
+# Generated helper files
+config-server/HELP.md
+registry-server/HELP.md
+gateway/HELP.md
+
+# IDE and editor files
+.vscode/
+config-server/.vscode/
+registry-server/.vscode/
+gateway/.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Logs and environment files
+*.log
+#.env
+#.env.*
+#!.env.example

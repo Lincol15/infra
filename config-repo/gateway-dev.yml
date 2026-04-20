@@ -1,0 +1,56 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        # CARRITO
+        - id: carrito-route
+          uri: lb://carrito
+          predicates:
+            - Path=/api/v1/carritos/**
+        - id: carrito-instancia
+          uri: lb://carrito
+          predicates:
+            - Path=/api/v1/carrito/instancia
+        - id: carrito-swagger
+          uri: lb://carrito
+          predicates:
+            - Path=/carrito/swagger-ui/**,/carrito/v3/api-docs/**
+
+        # PEDIDO
+        - id: pedido-route
+          uri: lb://pedido
+          predicates:
+            - Path=/api/v1/pedidos/**
+        - id: pedido-instancia
+          uri: lb://pedido
+          predicates:
+            - Path=/api/v1/pedido/instancia
+        - id: pedido-swagger
+          uri: lb://pedido
+          predicates:
+            - Path=/pedido/swagger-ui/**,/pedido/v3/api-docs/**
+
+        # PRODUCTO
+        - id: producto-route
+          uri: lb://producto
+          predicates:
+            - Path=/api/v1/productos/**
+        - id: producto-instancia
+          uri: lb://producto
+          predicates:
+            - Path=/api/v1/producto/instancia
+        - id: producto-swagger
+          uri: lb://producto
+          predicates:
+            - Path=/producto/swagger-ui/**,/producto/v3/api-docs/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:7081/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
